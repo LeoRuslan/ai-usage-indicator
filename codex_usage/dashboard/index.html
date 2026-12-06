@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Codex Usage — аналітика</title>
+  <link rel="stylesheet" href="/app.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <main class="shell">
+    <header class="masthead">
+      <div class="brand-mark" aria-hidden="true">C</div>
+      <div class="heading">
+        <p class="eyebrow">CODEX USAGE <span>·</span> LOCAL ANALYTICS</p>
+        <h1>Твоя активність, без шуму.</h1>
+        <p class="intro">Токени, моделі й орієнтовна вартість — у зрізі часу.</p>
+      </div>
+      <div class="mast-actions">
+        <span class="local-pill"><i></i> Лише на цьому пристрої</span>
+        <button class="refresh-button" id="refresh-button" type="button">
+          <span aria-hidden="true">↻</span> Оновити
+        </button>
+      </div>
+    </header>
+
+    <section class="toolbar" aria-label="Фільтри статистики">
+      <div class="range-control" role="group" aria-label="Період графіка">
+        <button type="button" data-range="7">7 днів</button>
+        <button type="button" data-range="30" class="active">30 днів</button>
+        <button type="button" data-range="90">90 днів</button>
+        <button type="button" data-range="months" aria-label="Останні 6 календарних місяців">6 міс.</button>
+      </div>
+      <label class="model-control">Модель
+        <select id="model-filter" aria-label="Фільтр за моделлю">
+          <option value="all">Усі моделі</option>
+        </select>
+      </label>
+      <span class="updated" id="updated-label">Завантаження…</span>
+    </section>
+
+    <section class="overview-grid" aria-label="Зведення та ліміти">
+      <section class="panel detail-panel" id="detail-panel">
+        <div class="panel-heading detail-heading">
+          <div>
+            <p class="eyebrow" id="detail-period">ДЕННИЙ ЗРІЗ</p>
+            <h2 id="detail-date">Оберіть день на графіку</h2>
+          </div>
+          <div class="detail-total" id="detail-total">—</div>
+        </div>
+        <div class="detail-grid" id="day-details">
+          <p class="empty-cell">Тут з’явиться розкладка токенів, повідомлень і вартості за вибраний день.</p>
+        </div>
+      </section>
+      <aside class="panel quota-panel" aria-label="Поточні ліміти Codex">
+        <div class="quota-heading">
+          <p class="eyebrow">ПОТОЧНІ ЛІМІТИ</p>
+          <div class="chart-control" role="group" aria-label="Відображення лімітів">
+            <button type="button" data-quota="used" class="active" aria-pressed="true">Використано</button>
+            <button type="button" data-quota="remaining" aria-pressed="false">Залишилося</button>
+          </div>
+        </div>
+        <div class="quota-list">
+          <div class="quota-item">
+            <div class="quota-row-top"><span>5 годин</span><strong id="quota-five-used">—</strong></div>
+            <div class="quota-track" id="quota-five-bar" role="progressbar" aria-label="Використано 5-годинного ліміту" aria-valuemin="0" aria-valuemax="100"><span></span></div>
+            <small id="quota-five-reset">Очікую дані ліміту…</small>
+          </div>
+          <div class="quota-item">
+            <div class="quota-row-top"><span>7 днів</span><strong id="quota-week-used">—</strong></div>
+            <div class="quota-track" id="quota-week-bar" role="progressbar" aria-label="Використано 7-денного ліміту" aria-valuemin="0" aria-valuemax="100"><span></span></div>
+            <small id="quota-week-reset">Очікую дані ліміту…</small>
+          </div>
+        </div>
+        <p class="quota-snapshot" id="quota-snapshot">—</p>
+      </aside>
+    </section>
+
+    <section class="forecast-activity-grid" aria-label="Прогноз та активність за днями тижня">
+      <article class="panel forecast-panel" aria-label="Прогноз">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">ПРОГНОЗ</p>
+            <h2>До кінця місяця</h2>
+          </div>
+          <span class="model-count" id="forecast-days">—</span>
+        </div>
+        <p class="chart-caption" id="forecast-caption">Оцінка за середнім використанням на календарний день.</p>
+        <div class="forecast-grid" aria-live="polite">
+          <div class="forecast-metric">
+            <span>Токени</span>
+            <strong id="forecast-tokens">—</strong>
+            <small id="forecast-tokens-values">—</small>
+          </div>
+          <div class="forecast-metric">
+            <span>API-equivalent вартість</span>
+            <strong id="forecast-cost">—</strong>
+            <small id="forecast-cost-values">—</small>
+          </div>
+        </div>
+      </article>
+
+      <article class="panel weekday-panel" aria-label="Активність за днями тижня">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">ДНІ ТИЖНЯ</p>
+            <h2>Середня активність</h2>
+          </div>
+          <div class="chart-control" role="group" aria-label="Метрика активності за днями тижня">
+            <button type="button" data-activity="tokens" class="active">Токени</button>
+            <button type="button" data-activity="messages">Повідомлення</button>
+          </div>
+        </div>
+        <div class="weekday-heatmap" id="weekday-heatmap" aria-live="polite"></div>
+        <p class="chart-caption" id="weekday-caption">Середнє за календарний день.</p>
+      </article>
+    </section>
+
+    <section class="content-grid">
+      <article class="panel chart-panel">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">ДИНАМІКА</p>
+            <h2 id="chart-title">Токени по днях</h2>
+          </div>
+          <div class="chart-control" role="group" aria-label="Тип графіка">
+            <button type="button" data-chart="tokens" class="active">Токени</button>
+            <button type="button" data-chart="cost">Вартість</button>
+          </div>
+        </div>
+        <p class="chart-caption" id="chart-caption">Натисни на день, щоб переглянути деталі.</p>
+        <div class="chart-wrap" id="chart-wrap" aria-live="polite">
+          <div class="loading-state">Читаю локальну статистику…</div>
+        </div>
+        <div class="legend" id="chart-legend">
+          <span><i class="legend-input"></i> Input без кешу</span>
+          <span><i class="legend-cache"></i> Cached input</span>
+          <span><i class="legend-output"></i> Output</span>
+        </div>
+      </article>
+
+      <article class="panel models-panel">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">РОЗПОДІЛ</p>
+            <h2>За моделями</h2>
+          </div>
+          <span class="model-count" id="model-count">—</span>
+        </div>
+        <div class="models-controls">
+          <div class="chart-control" role="group" aria-label="Метрика розподілу за моделями">
+            <button type="button" data-model-metric="tokens" class="active" aria-pressed="true">Токени</button>
+            <button type="button" data-model-metric="messages" aria-pressed="false">Повідомлення</button>
+          </div>
+          <button type="button" class="models-period-button" id="models-period-button" hidden>Увесь період</button>
+        </div>
+        <p class="chart-caption" id="models-period">Увесь вибраний період</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Модель</th><th id="models-value-heading">Токени</th><th id="models-extra-heading">Оцінка</th></tr></thead>
+            <tbody id="model-rows"><tr><td colspan="3" class="empty-cell">Очікування даних…</td></tr></tbody>
+          </table>
+        </div>
+        <p class="panel-note" id="models-note">Натисни назву моделі, щоб відфільтрувати графік.</p>
+      </article>
+    </section>
+
+    <section class="panel activity-panel" aria-labelledby="activity-title">
+      <div class="panel-heading">
+        <div>
+          <p class="eyebrow">ЧАС АКТИВНОСТІ</p>
+          <h2 id="activity-title">Токени за днями й годинами</h2>
+        </div>
+        <div class="activity-actions">
+          <div class="chart-control" role="group" aria-label="Метрика активності за днями й годинами">
+            <button type="button" data-activity="tokens" class="active">Токени</button>
+            <button type="button" data-activity="messages">Повідомлення</button>
+          </div>
+          <div class="activity-legend" aria-label="Інтенсивність використання">
+            <span>Менше</span><i class="activity-cell level-0"></i><i class="activity-cell level-2"></i>
+            <i class="activity-cell level-4"></i><i class="activity-cell level-5"></i><span>Більше</span>
+          </div>
+        </div>
+      </div>
+      <p class="chart-caption" id="activity-caption">Завантаження активності…</p>
+      <div class="activity-scroll" id="activity-wrap" aria-live="polite">
+        <div class="loading-state">Читаю локальну статистику…</div>
+      </div>
+      <div class="activity-tooltip" id="activity-tooltip" role="tooltip" hidden>
+        <span id="activity-tooltip-time"></span>
+        <strong id="activity-tooltip-value"></strong>
+        <small id="activity-tooltip-unit">токенів · input + output</small>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div class="theme-control">
+        <input id="theme-color" type="color" value="#966a3f" aria-label="Колір оформлення">
+        <label for="theme-color">Колір оформлення</label>
+        <button id="theme-reset" type="button">Скинути</button>
+      </div>
+      <span>Дані читаються лише з локальних журналів Codex.</span>
+      <span>Вартість — API-equivalent оцінка, не рахунок підписки.</span>
+    </footer>
+  </main>
+</body>
+</html>

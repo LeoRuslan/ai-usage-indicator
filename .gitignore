@@ -1,0 +1,11 @@
+.DS_Store
+__pycache__/
+*.pyc
+.backups/
+
+# Local Codex settings
+/.codex/
+
+# Integrations in development
+/claude_usage/
+/opencode_usage/
