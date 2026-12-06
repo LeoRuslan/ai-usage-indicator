@@ -729,23 +729,21 @@ loadData();
 let checkingQuota = false;
 async function tickQuota() {
   if (document.hidden || !state.data) return;
-  const quota = state.data.quota;
-  renderQuota(quota);
-  if (checkingQuota || ![quota?.primary, quota?.secondary].some(
-    window => window?.resets_at && window.resets_at * 1000 <= Date.now()
-  )) return;
+  const data = state.data;
+  renderQuota(data.quota);
+  if (checkingQuota) return;
   checkingQuota = true;
   try {
     const response = await fetch("/api/quota");
     if (response.ok) {
       const latest = await response.json();
-      if (latest && state.data.quota === quota) {
-        state.data.quota = latest;
+      if (latest && state.data === data) {
+        data.quota = latest;
         renderQuota(latest);
       }
     }
   } catch { /* Retry on the next tick. */ }
   finally { checkingQuota = false; }
 }
-setInterval(tickQuota, 60000);
+setInterval(tickQuota, 120000);
 document.addEventListener("visibilitychange", tickQuota);
