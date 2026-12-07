@@ -4,7 +4,7 @@ INSTALL_DIR="$HOME/.local/lib/codex-usage-indicator"
 BIN_DIR="$HOME/.local/bin"
 
 sudo apt-get update -qq
-sudo apt-get install -y -qq python3 python3-gi gir1.2-appindicator3-0.1 gir1.2-notify-0.7
+sudo apt-get install -y -qq python3 python3-gi gir1.2-appindicator3-0.1 gir1.2-notify-0.7 zstd
 mkdir -p "$INSTALL_DIR" "$BIN_DIR"
 cp codex_indicator.py codex_usage.py dashboard.py "$INSTALL_DIR/"
 cp -r dashboard "$INSTALL_DIR/"
