@@ -642,6 +642,8 @@ async function loadData() {
       option.textContent = model;
       select.append(option);
     }
+    if (!modelNames.has(state.model)) state.model = "all";
+    select.value = state.model;
     byId("updated-label").textContent = `Дані до ${dateLabel(state.data.end, { day: "numeric", month: "short", year: "numeric" })}`;
     render();
   } catch (error) {
