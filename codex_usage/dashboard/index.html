@@ -25,6 +25,29 @@
       </div>
     </header>
 
+    <aside class="panel quota-panel" aria-label="Поточні ліміти Codex">
+      <div class="quota-heading">
+        <p class="eyebrow">ПОТОЧНІ ЛІМІТИ</p>
+        <div class="chart-control" role="group" aria-label="Відображення лімітів">
+          <button type="button" data-quota="used" aria-pressed="false">Використано</button>
+          <button type="button" data-quota="remaining" class="active" aria-pressed="true">Залишилося</button>
+        </div>
+      </div>
+      <div class="quota-list">
+        <div class="quota-item">
+          <div class="quota-row-top"><span>5 годин</span><strong id="quota-five-used">—</strong></div>
+          <div class="quota-track" id="quota-five-bar" role="progressbar" aria-label="Залишилося 5-годинного ліміту" aria-valuemin="0" aria-valuemax="100"><span></span></div>
+          <small id="quota-five-reset">Очікую дані ліміту…</small>
+        </div>
+        <div class="quota-item">
+          <div class="quota-row-top"><span>7 днів</span><strong id="quota-week-used">—</strong></div>
+          <div class="quota-track" id="quota-week-bar" role="progressbar" aria-label="Залишилося 7-денного ліміту" aria-valuemin="0" aria-valuemax="100"><span></span></div>
+          <small id="quota-week-reset">Очікую дані ліміту…</small>
+        </div>
+      </div>
+      <p class="quota-snapshot" id="quota-snapshot">—</p>
+    </aside>
+
     <section class="toolbar" aria-label="Фільтри статистики">
       <div class="range-control" role="group" aria-label="Період графіка">
         <button type="button" data-range="7">7 днів</button>
@@ -40,41 +63,17 @@
       <span class="updated" id="updated-label">Завантаження…</span>
     </section>
 
-    <section class="overview-grid" aria-label="Зведення та ліміти">
-      <section class="panel detail-panel" id="detail-panel">
-        <div class="panel-heading detail-heading">
-          <div>
-            <p class="eyebrow" id="detail-period">ДЕННИЙ ЗРІЗ</p>
-            <h2 id="detail-date">Оберіть день на графіку</h2>
-          </div>
-          <div class="detail-total" id="detail-total">—</div>
+    <section class="panel detail-panel" id="detail-panel">
+      <div class="panel-heading detail-heading">
+        <div>
+          <p class="eyebrow" id="detail-period">ДЕННИЙ ЗРІЗ</p>
+          <h2 id="detail-date">Оберіть день на графіку</h2>
         </div>
-        <div class="detail-grid" id="day-details">
-          <p class="empty-cell">Тут з’явиться розкладка токенів, повідомлень і вартості за вибраний день.</p>
-        </div>
-      </section>
-      <aside class="panel quota-panel" aria-label="Поточні ліміти Codex">
-        <div class="quota-heading">
-          <p class="eyebrow">ПОТОЧНІ ЛІМІТИ</p>
-          <div class="chart-control" role="group" aria-label="Відображення лімітів">
-            <button type="button" data-quota="used" class="active" aria-pressed="true">Використано</button>
-            <button type="button" data-quota="remaining" aria-pressed="false">Залишилося</button>
-          </div>
-        </div>
-        <div class="quota-list">
-          <div class="quota-item">
-            <div class="quota-row-top"><span>5 годин</span><strong id="quota-five-used">—</strong></div>
-            <div class="quota-track" id="quota-five-bar" role="progressbar" aria-label="Використано 5-годинного ліміту" aria-valuemin="0" aria-valuemax="100"><span></span></div>
-            <small id="quota-five-reset">Очікую дані ліміту…</small>
-          </div>
-          <div class="quota-item">
-            <div class="quota-row-top"><span>7 днів</span><strong id="quota-week-used">—</strong></div>
-            <div class="quota-track" id="quota-week-bar" role="progressbar" aria-label="Використано 7-денного ліміту" aria-valuemin="0" aria-valuemax="100"><span></span></div>
-            <small id="quota-week-reset">Очікую дані ліміту…</small>
-          </div>
-        </div>
-        <p class="quota-snapshot" id="quota-snapshot">—</p>
-      </aside>
+        <div class="detail-total" id="detail-total">—</div>
+      </div>
+      <div class="detail-grid" id="day-details">
+        <p class="empty-cell">Тут з’явиться розкладка токенів, повідомлень і вартості за вибраний день.</p>
+      </div>
     </section>
 
     <section class="forecast-activity-grid" aria-label="Прогноз та активність за днями тижня">
@@ -128,6 +127,11 @@
             <button type="button" data-chart="tokens" class="active">Токени</button>
             <button type="button" data-chart="cost">Вартість</button>
           </div>
+        </div>
+        <div class="period-comparison" id="period-comparison" aria-live="polite" hidden>
+          <div><span>Зміна</span><strong id="period-delta"></strong></div>
+          <div><span id="period-current-label"></span><strong id="period-current"></strong></div>
+          <div><span id="period-previous-label"></span><strong id="period-previous"></strong></div>
         </div>
         <p class="chart-caption" id="chart-caption">Натисни на день, щоб переглянути деталі.</p>
         <div class="chart-wrap" id="chart-wrap" aria-live="polite">

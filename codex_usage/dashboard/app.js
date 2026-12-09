@@ -1,4 +1,4 @@
-const state = { data: null, range: 30, model: "all", chart: "tokens", activityMetric: "tokens", quotaMetric: "used", modelMetric: "tokens", modelSlice: false, day: null };
+const state = { data: null, range: 30, model: "all", chart: "tokens", activityMetric: "tokens", quotaMetric: "remaining", modelMetric: "tokens", modelSlice: false, day: null };
 const defaultThemeColor = "#966a3f";
 const theme = { hue: 30, saturation: 41 };
 const numberFormat = new Intl.NumberFormat("uk-UA", { maximumFractionDigits: 0 });
@@ -129,7 +129,10 @@ function resetLabel(window) {
   const hours = Math.floor(minutes / 60);
   const duration = hours >= 24 ? `${Math.floor(hours / 24)}д ${hours % 24}г`
     : hours ? `${hours}г ${minutes % 60}хв` : `${minutes}хв`;
-  return `Скидання через ${duration}`;
+  const resetTime = new Date(window.resets_at * 1000).toLocaleTimeString("uk-UA", {
+    hour: "2-digit", minute: "2-digit"
+  });
+  return `Скидання о ${resetTime} · через ${duration}`;
 }
 
 function renderQuota(quota) {
@@ -139,6 +142,7 @@ function renderQuota(quota) {
     const value = available ? (state.quotaMetric === "used" ? used : 100 - used) : 0;
     byId(`${prefix}-used`).textContent = available ? `${value}%` : "—";
     const bar = byId(`${prefix}-bar`);
+    bar.classList.toggle("is-low", available && used >= 80);
     if (available) bar.setAttribute("aria-valuenow", String(value));
     else bar.removeAttribute("aria-valuenow");
     const action = state.quotaMetric === "used" ? "Використано" : "Залишилося";
@@ -432,6 +436,31 @@ function svgNode(name, attrs = {}, text = "") {
   return node;
 }
 
+function renderPeriodComparison() {
+  const label = byId("period-comparison");
+  const days = state.range;
+  label.hidden = days === "months" || state.data.days.length < days * 2;
+  if (label.hidden) return;
+
+  const history = state.data.days;
+  const current = totals(history.slice(-days).flatMap((day) => filteredModels(day)));
+  const previous = totals(history.slice(-2 * days, -days).flatMap((day) => filteredModels(day)));
+  const isCost = state.chart === "cost";
+  const value = isCost ? current.cost : current.input + current.output;
+  const baseline = isCost ? previous.cost : previous.input + previous.output;
+  const format = isCost ? money : tokenCount;
+  const change = baseline
+    ? (value - baseline) / baseline
+    : null;
+  byId("period-delta").textContent = change === null ? "—" : new Intl.NumberFormat("uk-UA", {
+    style: "percent", signDisplay: "exceptZero", maximumFractionDigits: 1
+  }).format(change);
+  byId("period-current-label").textContent = `Останні ${days} днів`;
+  byId("period-previous-label").textContent = `Попередні ${days} днів`;
+  byId("period-current").textContent = format(value);
+  byId("period-previous").textContent = format(baseline);
+}
+
 function renderChart(points) {
   const wrap = byId("chart-wrap");
   wrap.replaceChildren();
@@ -561,6 +590,7 @@ function renderChart(points) {
   const period = isMonthly ? "місяцях" : "днях";
   byId("chart-title").textContent = isTokens ? `Токени по ${period}` : `Орієнтовна вартість по ${period}`;
   byId("chart-legend").hidden = !isTokens;
+  renderPeriodComparison();
   byId("chart-caption").textContent = maxValue
     ? (isMonthly
       ? "Натисни на місяць для підсумку. * — поточний неповний місяць."
