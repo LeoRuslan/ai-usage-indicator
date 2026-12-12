@@ -86,7 +86,7 @@ class UsageTests(unittest.TestCase):
     def test_api_equivalent_cost(self):
         usage = {"input": 1_000_000, "cached": 400_000, "output": 100_000}
         self.assertAlmostEqual(estimate_cost("gpt-5.4-mini", usage), 0.93)
-        self.assertAlmostEqual(estimate_cost("gpt-5.6-sol", usage), 8.12)
+        self.assertAlmostEqual(estimate_cost("gpt-5.6-sol", usage), 10.9)
         self.assertAlmostEqual(estimate_cost("gpt-5.6-terra-2026-06-26", usage), 4.36)
         self.assertAlmostEqual(estimate_cost("gpt-5.6-luna", usage), 0.436)
         self.assertAlmostEqual(estimate_cost("gpt-6-astra", usage), 20.3)
@@ -94,6 +94,15 @@ class UsageTests(unittest.TestCase):
         self.assertAlmostEqual(estimate_cost("gpt-6.1-terra", usage), 1.99)
         self.assertAlmostEqual(estimate_cost("gpt-6-luna", usage), 0.203)
         self.assertIsNone(estimate_cost("unknown", usage))
+
+    def test_gpt_6_3_astra_launch_and_long_context(self):
+        usage = {"input": 272_000, "cached": 40_000, "output": 10_000}
+        before = datetime(2026, 12, 10, 23, 59, 59, tzinfo=timezone.utc)
+        launch = datetime(2026, 12, 11, tzinfo=timezone.utc)
+        self.assertIsNone(estimate_cost("gpt-6.3-astra", usage, before))
+        self.assertAlmostEqual(estimate_cost("gpt-6.3-astra", usage, launch), 2.272)
+        usage["input"] = 272_001
+        self.assertAlmostEqual(estimate_cost("gpt-6.3-astra", usage, launch), 4.344016)
 
     def test_historical_gpt_5_6_prices(self):
         usage = {"input": 100_000, "cached": 40_000, "output": 10_000}
@@ -106,6 +115,11 @@ class UsageTests(unittest.TestCase):
         self.assertAlmostEqual(estimate_cost("gpt-5.6-sol", usage, before_sol), 0.62)
         self.assertAlmostEqual(estimate_cost("gpt-5.6-sol", usage, after_sol), 0.456)
         self.assertAlmostEqual(estimate_cost("gpt-5.6", usage, after_sol), 0.456)
+        last_promo = datetime(2026, 11, 21, 23, 59, 59, tzinfo=timezone.utc)
+        restored = datetime(2026, 11, 22, tzinfo=timezone.utc)
+        self.assertAlmostEqual(estimate_cost("gpt-5.6-sol", usage, last_promo), 0.456)
+        self.assertAlmostEqual(estimate_cost("gpt-5.6-sol", usage, restored), 0.62)
+        self.assertAlmostEqual(estimate_cost("gpt-5.6", usage, restored), 0.62)
         before_astra = datetime(2026, 9, 2, 12, tzinfo=timezone.utc)
         after_astra = datetime(2026, 9, 3, 12, tzinfo=timezone.utc)
         self.assertIsNone(estimate_cost("gpt-6-astra", usage, before_astra))

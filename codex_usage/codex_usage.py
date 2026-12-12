@@ -13,6 +13,9 @@ SESSIONS_DIR = CODEX_HOME / "sessions"
 
 # Standard-tier API-equivalent USD prices per 1M text tokens.
 PRICE_HISTORY = {
+    "gpt-6.3-astra": [
+        (date(2026, 12, 11), {"input": 8.00, "cached": 0.40, "output": 40.00, "long": True}),
+    ],
     "gpt-6.2-sol": [
         (date(2026, 11, 17), {"input": 2.00, "cached": 0.10, "output": 10.00, "long": True}),
     ],
@@ -37,6 +40,8 @@ PRICE_HISTORY = {
     "gpt-5.6-sol": [
         (date(2026, 7, 9), {"input": 5.00, "cached": 0.50, "output": 30.00, "long": True}),
         (date(2026, 8, 21), {"input": 4.00, "cached": 0.40, "output": 20.00, "long": True}),
+        # Estimated cutoff: promotional pricing was guaranteed through at least Nov 21.
+        (date(2026, 11, 22), {"input": 5.00, "cached": 0.50, "output": 30.00, "long": True}),
     ],
     "gpt-5.6-terra": [
         (date(2026, 7, 9), {"input": 2.50, "cached": 0.25, "output": 15.00, "long": True}),

@@ -17,6 +17,7 @@
 
 | Модель | Input | Cached input | Output |
 |---|---:|---:|---:|
+| GPT-6.3 Astra | $8.00 | $0.40 | $40.00 |
 | GPT-6.2 Sol | $2.00 | $0.10 | $10.00 |
 | GPT-6.2 Astra | $8.00 | $0.40 | $40.00 |
 | GPT-6 Astra | $10.00 | $1.00 | $50.00 |
@@ -25,7 +26,7 @@
 | GPT-6.1 Terra | $1.00 | $0.05 | $5.00 |
 | GPT-6 Luna | $0.10 | $0.01 | $0.50 |
 | GPT-5.5 | $5.00 | $0.50 | $30.00 |
-| GPT-5.6 Sol | $4.00 | $0.40 | $20.00 |
+| GPT-5.6 Sol | $5.00 | $0.50 | $30.00 |
 | GPT-5.6 Terra | $2.00 | $0.20 | $12.00 |
 | GPT-5.6 Luna | $0.20 | $0.02 | $1.20 |
 | GPT-5.4 | $2.50 | $0.25 | $15.00 |
@@ -34,14 +35,19 @@
 Для GPT-5.4, GPT-5.5, GPT-5.6 та GPT-6 виклики понад 272K input tokens рахуються з
 офіційними множниками 2× для input/cached input та 1.5× для output.
 
-Для GPT-5.6 тариф вибирається за timestamp логу: Terra і Luna змінилися
-2026-07-30, Sol — 2026-08-21. Межа зміни інтерпретується як 00:00 UTC, бо
-OpenAI публікує дату без часу. GPT-6 Astra використовується з 2026-09-03.
+Тариф визначається за часом запису в журналі. Зміни застосовуються з 00:00 UTC.
+Для GPT-5.6 Terra і Luna тарифи змінилися 2026-07-30. Для GPT-5.6 Sol з 2026-08-21
+до 2026-11-21 включно використовується акційний тариф ($4.00 / $0.40 / $20.00).
+Повернення до звичайної ціни з 2026-11-22 є припущенням. OpenAI гарантувала
+знижку щонайменше до 2026-11-21, точну дату завершення акції не підтверджено.
+
+GPT-6 Astra використовується з 2026-09-03.
 GPT-6 Sol і Luna використовуються з 2026-09-22; GPT-6.1 Sol — з 2026-09-29,
 GPT-6.1 Terra — з 2026-10-26. Тарифи GPT-6.2 Sol і Astra діють з 2026-11-17.
-Ціни відповідають Standard tier; Fast, Batch,
+Для GPT-6.3 Astra тариф застосовується з 2026-12-11.
+Ціни відповідають Standard tier. Fast, Batch,
 Flex, регіональна надбавка й cache writes не враховуються. Cached input у логах
-вважається cache read зі знижкою 90%, а для GPT-6.1 Sol і Terra та GPT-6.2 Sol і Astra — 95%.
+вважається cache read зі знижкою 90%, а для GPT-6.1 Sol і Terra, GPT-6.2 Sol і Astra та GPT-6.3 Astra — 95%.
 
 Джерела цін: [GPT-5.5](https://developers.openai.com/api/docs/models/gpt-5.5/),
 [GPT-5.4](https://developers.openai.com/api/docs/models/gpt-5.4),
@@ -51,6 +57,8 @@ Flex, регіональна надбавка й cache writes не врахов�
 [GPT-6.1 Sol](https://developers.openai.com/api/docs/models/gpt-6.1-sol),
 [GPT-6.1 Terra](https://developers.openai.com/api/docs/models/gpt-6.1-terra),
 [GPT-6 Luna](https://developers.openai.com/api/docs/models/gpt-6-luna),
+[GPT-6.3 Astra](https://developers.openai.com/api/docs/models/gpt-6.3-astra),
+[GPT-5.6 Sol](https://developers.openai.com/api/docs/models/gpt-5.6-sol),
 [GPT-5.6 pricing](https://developers.openai.com/api/docs/pricing),
 [історія змін](https://developers.openai.com/api/docs/changelog).
 
